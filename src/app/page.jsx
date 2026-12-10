@@ -1,5 +1,6 @@
 "use client";
 import React, { useState } from "react";
+import { generatePassword as secureGenerate } from "./password.mjs";
 
 function MainComponent() {
   const [password, setPassword] = useState("");
@@ -7,7 +8,7 @@ function MainComponent() {
   const [generatedPassword, setGeneratedPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [darkMode, setDarkMode] = useState(false);
-  const [passwordHistory, setPasswordHistory] = useState([]);
+  const [generationError, setGenerationError] = useState("");
 
   const analyzePassword = (pass) => {
     let score = 0;
@@ -45,14 +46,13 @@ function MainComponent() {
   };
 
   const generatePassword = () => {
-    const charset =
-      "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+";
-    const length = 16;
-    let result = "";
-    for (let i = 0; i < length; i++) {
-      result += charset.charAt(Math.floor(Math.random() * charset.length));
+    setGenerationError("");
+    try {
+      setGeneratedPassword(secureGenerate(20));
+    } catch (error) {
+      setGeneratedPassword("");
+      setGenerationError(error.message);
     }
-    setGeneratedPassword(result);
   };
 
   const handlePasswordChange = (e) => {
@@ -66,7 +66,7 @@ function MainComponent() {
       <div className="max-w-xl mx-auto bg-white dark:bg-gray-800 rounded-xl shadow-2xl p-8 transition-colors duration-300">
         <div className="flex justify-between items-center mb-8">
           <h1 className="text-3xl font-bold text-gray-800 dark:text-white font-roboto">
-            Password Analyzer
+            CipherGauge
           </h1>
           <button
             onClick={() => setDarkMode(!darkMode)}
@@ -87,7 +87,9 @@ function MainComponent() {
               value={password}
               onChange={handlePasswordChange}
               className="w-full px-4 py-3 border-2 border-gray-200 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white transition-all duration-200"
-              placeholder="Enter your password"
+              placeholder="Enter a fictional test password"
+              aria-label="Test password"
+              autoComplete="off"
               name="password"
             />
             <button
@@ -132,8 +134,9 @@ function MainComponent() {
             className="w-full bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white font-medium py-3 px-4 rounded-lg transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] shadow-md"
           >
             <i className="fa fa-magic mr-2"></i>
-            Generate Strong Password
+            Generate Random Password
           </button>
+          {generationError && <p role="alert">{generationError}</p>}
           {generatedPassword && (
             <div className="mt-4 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg break-all relative group">
               <p className="text-sm text-gray-700 dark:text-gray-300 font-mono">
@@ -150,7 +153,7 @@ function MainComponent() {
         </div>
 
         <div className="text-sm text-gray-600 dark:text-gray-300 bg-gray-50 dark:bg-gray-700 p-4 rounded-lg">
-          <p className="mb-2 font-medium">Password Requirements:</p>
+          <p className="mb-2 font-medium">Educational composition checks (not a security guarantee):</p>
           <ul className="space-y-1.5">
             <li className="flex items-center">
               <i className="fa fa-check-circle text-green-500 mr-2"></i>
@@ -173,21 +176,7 @@ function MainComponent() {
               Special characters (!@#$%^&*)
             </li>
           </ul>
-          {passwordHistory.length > 0 && (
-            <div className="mt-4 pt-4 border-t dark:border-gray-600">
-              <p className="font-medium mb-2">Recent Passwords:</p>
-              <div className="space-y-1">
-                {passwordHistory.slice(-3).map((item, index) => (
-                  <div
-                    key={index}
-                    className="text-xs text-gray-500 dark:text-gray-400"
-                  >
-                    {item}
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
+          <p className="mt-3">Use test inputs only. Strength labels are illustrative, not a breach or guessing-resistance check.</p>
         </div>
       </div>
     </div>
