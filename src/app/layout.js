@@ -4,8 +4,8 @@ import './globals.css'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata = {
-  title: 'Paaword_analyser',
-  description: 'Created By Abi',
+  title: 'CipherGauge | Password Security Lab',
+  description: 'Educational password analysis and secure random generation',
 }
 
 export default function RootLayout({ children }) {
