@@ -1,56 +1,27 @@
-This project was created by Abi.
+# CipherGauge — Password Strength Analyzer
 
-It is a [Next.js](https://nextjs.org/) project built on React and TailwindCSS.
+`SECURITY TOOLING FOUNDATIONS / WEB APPLICATION`
 
-## Getting Started
+An internship project built with Next.js, React and Tailwind CSS to illustrate password-strength feedback based on password length and character variety.
 
-Password Strength Analyzer
-This is a password strength analyzer built using Next.js, React, and TailwindCSS. It checks the strength of passwords based on length, character variety, and complexity.
+## Features described in the original project
 
-This project was made as part of an internship task.
+- Real-time feedback as a password is entered.
+- Checks for length, uppercase and lowercase letters, numbers and special characters.
 
-Features
-Checks password strength in real-time
-Evaluates:
-Length of the password
-Use of uppercase and lowercase letters
-Inclusion of numbers and special characters
-Simple and user-friendly interface
-Getting Started
-Installation:
-Clone the repository:
+## Local setup
 
-
-git clone https://github.com/MadlyAbi/FUTURE_CS_02.git
-cd FUTURE_CS_02
-Install dependencies:
-
+```bash
+git clone https://github.com/MadlyAbi/CipherGauge.git
+cd CipherGauge
 npm install
-Run the development server:
-
 npm run dev
-Open http://localhost:3000 in your browser.
+```
 
-Contact
-This project was created by MadlyAbi for internship purposes.
-GitHub: MadlyAbi
+Open `http://localhost:3000`.
 
-How to Add this README.md to Your Repository
-In VS Code, create a new file named README.md.
-Copy and paste the above content.
-Save the file.
-Commit and push to GitHub:
-git add README.md
-git commit -m "Add simple README.md"
-git push origin main
+## Limitations
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Character-composition checks are educational heuristics, not proof that a password is secure. They do not establish resistance to credential reuse, breached-password attacks or targeted guessing. Use fictional inputs, not actual passwords. Runtime behavior and dependency compatibility have not been independently tested in this documentation update.
 
-You can start editing the code in `src`. The page auto-updates as you edit the file.
-
-To learn more, take a look at the following resources:
-
-- [React Documentation](https://react.dev/) - learn about React
-- [TailwindCSS Documentation](https://tailwindcss.com/) - learn about TailwindCSS
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Author:** [Abinesh S.](https://github.com/MadlyAbi)
